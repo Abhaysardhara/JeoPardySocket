@@ -24,7 +24,7 @@ Create a room, share its name, and play a full three-round game with friends. Ev
 | **Round 2** | Double points, plus three random **Daily Doubles** that pay double |
 | **Final** | One last question worth **1000 points**. The highest score wins |
 
-Players score for correct answers and lose points for wrong ones. A player who answers a question wrong is tracked per question, so they can't retry it.
+Correct answers add points and wrong answers subtract them. Wrong answers are tracked per question, and once every player in the room has answered wrong the question closes and the board returns.
 
 ## ✨ Features
 
@@ -49,9 +49,9 @@ Express + Socket.io server (index.js)
               └── utility.js     random question / Daily Double helpers
 ```
 
-**Per-room state** is kept on the server: visited questions, current board (1 to 3), Daily Double locations, the wrong-answer list, and whether the room is showing the board or a question. The server is the source of truth, and clients only send intents.
+**Per-room state** is kept on the server: visited questions, current board (1 to 3), Daily Double locations, the wrong-answer list, and whether the room is showing the board or a question. The server broadcasts every change to the whole room, so all players see the same game.
 
-**Main socket events:** `room` (join) · `getQuestion` · `addPoint` · `substractPoint` · `roomUsers` · `gameState` · `gameEnd`
+**Main socket events:** `room` (join) · `getQuestion` · `addPoint` · `substractPoint` · `resetGame` · `roomUsers` · `gameState` · `gameEnd`
 
 ## 🧰 Tech Stack
 
